@@ -1,10 +1,10 @@
 # GitHub API Consumer
 
-Aplikacja służąca do pobierania danych o użytkownikach GitHuba z wykorzystaniem **GitHub REST API v3**.
+An application for fetching GitHub user data using the **GitHub REST API v3**.
 
 ---
 
-## ⚙️ Technologie
+## ⚙️ Technologies
 
 - **Java 21**
 - **Spring Boot 3.5.4**
@@ -15,17 +15,17 @@ Aplikacja służąca do pobierania danych o użytkownikach GitHuba z wykorzystan
 
 ## 📌 Endpoint
 
-| Metoda | Ścieżka          | Opis                                                         |
-|--------|-----------------|--------------------------------------------------------------|
-| GET    | `/owner/{owner}` | Zwraca podstawowe dane o użytkowniku GitHub o loginie `{owner}` |
+| Method | Path             | Description                                                          |
+|--------|------------------|----------------------------------------------------------------------|
+| GET    | `/owner/{owner}` | Returns basic information about the GitHub user with login `{owner}` |
 
-### Przykładowe użycie z `curl`
+### Example usage with `curl`
 
 ```bash
 curl http://localhost:8080/owner/octocat
 ```
 
-### Przykładowa odpowiedź JSON
+### Sample JSON response
 ```json
 [
     {
@@ -43,26 +43,26 @@ curl http://localhost:8080/owner/octocat
 ]
 ```
 
-### 🧪 Uruchamianie testów
+### 🧪 Running tests
 ```bash
 ./mvnw clean test
 ```
 
-### 🚀 Budowanie i uruchamianie aplikacji
+### 🚀 Building and running the application
 ```bash
 ./mvnw clean install
 java -jar target/github-api-consumer-0.0.1-SNAPSHOT.jar
 ```
-Po uruchomieniu aplikacja nasłuchuje na localhost:8080
+After starting, the application listens on localhost:8080.
 
-### 🔐 Konfiguracja tokena GitHub API
-GitHub API wymaga nagłówka Authorization z tokenem prywatnym.  
-W pliku: *src/main/resources/application.yaml* zastąp wartość zmiennej *header.authorization:* ***Bearer github_pat_xxxxxx***
+### 🔐 GitHub API token configuration
+GitHub API requires an Authorization header with a personal token.
+In the file: *src/main/resources/application.yaml* replace the value of *header.authorization:* ***Bearer github_pat_xxxxxx***
 
-### 🔧 Jak wygenerować token na GitHubie
-1. Zaloguj się na GitHub → Settings  
-2. Przejdź do Developer settings → Personal access tokens  
-3. Kliknij Generate new token (classic)  
-4. Zaznacz uprawnienia np. read:user  
-5. Wygeneruj token i użyj go w konfiguracji w postaci: Bearer github_pat_XXXXXXXXXXXX  
+### 🔧 How to generate a GitHub token
+1. Log in to GitHub → Settings 
+2. Go to Developer settings → Personal access tokens
+3. Click Generate new token (classic) 
+4. Select permissions, e.g., read:user 
+5. Generate the token and use it in the configuration as: Bearer github_pat_XXXXXXXXXXXX
 
