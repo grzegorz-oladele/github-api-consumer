@@ -1,0 +1,7 @@
+header:
+  authorization: "Bearer "
+thread:
+  pool:
+    size: 10
+github:
+  url: https://api.github.com

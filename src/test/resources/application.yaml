@@ -1,0 +1,7 @@
+github:
+  url: http://localhost:8089
+header:
+  authorization: "Bearer test"
+thread:
+  pool:
+    size: 10
